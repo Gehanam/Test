@@ -1,0 +1,26 @@
+<!DOCTYPE HTML>
+<html lang="en">
+<head>
+    <title>Web 239 Assignment 3</title>
+    <meta charset="utf-8">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <h1>What is your favorite color?</h1> 
+    <div id="random-color">Click the button for a random color</div>
+    <button id="color">Are you sure you want to click the button?</button>
+
+    <script>
+        document.getElementById('color').addEventListener('click', function() {
+            fetch('https://api.example.com/random-color?query=example')
+                .then(response => response.json())
+                .then(data => {
+                    document.getElementById('random-color').innerText = `Your random color is: ${data.color}`;
+                })
+                .catch(error => console.error('Error fetching data:', error));
+        });
+    </script>
+</body>
+
+<footer>Chris Stewart Web 238 Assignment 3</footer>
+</html>
